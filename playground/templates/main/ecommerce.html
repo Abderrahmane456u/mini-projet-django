@@ -1,0 +1,54 @@
+{% extends "main/base.html" %}
+{% block title %}E-commerce · Meillur{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="pill">E-commerce avancé</p>
+        <h1>{{ hero.title }}</h1>
+        <p>{{ hero.subtitle }}</p>
+        <div class="cta-row">
+            <a class="btn" href="/playground/contact/">{{ hero.cta_primary }}</a>
+            <a class="btn secondary" href="#packs">{{ hero.cta_secondary }}</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Inclus par défaut</h3>
+        <ul class="muted" style="padding-left:16px;">
+            {% for item in usp %}
+            <li style="margin-bottom:6px;">{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section style="margin-top:28px;" id="packs">
+    <h2>Packs prêts à vendre</h2>
+    <div class="grid grid-3" style="margin-top:12px;">
+        {% for pack in packs %}
+        <div class="card">
+            <div class="pill">{{ pack.badge }}</div>
+            <h3>{{ pack.name }}</h3>
+            <p style="font-weight:700; font-size:18px; margin:6px 0;">{{ pack.price }}</p>
+            <ul class="muted" style="padding-left:16px;">
+                {% for item in pack.items %}
+                <li style="margin-bottom:6px;">{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <a class="btn secondary" href="/playground/contact/" style="margin-top:8px;">Parler à un humain</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section style="margin-top:28px;">
+    <h2>Confiance & conformité</h2>
+    <div class="grid grid-3" style="margin-top:12px;">
+        {% for item in assurance %}
+        <div class="card">
+            <p class="muted">{{ item }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

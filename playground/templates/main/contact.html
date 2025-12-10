@@ -1,0 +1,34 @@
+{% extends "main/base.html" %}
+{% block title %}Contact · Meillur{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="pill">Contact</div>
+    <h1>Envie d'en discuter ?</h1>
+    <p class="muted">Envoyez un message fictif pour tester le flux. Branchez votre backend email plus tard.</p>
+
+    {% if success %}
+    <div class="card" style="border:1px solid rgba(34,197,94,0.5); background:rgba(34,197,94,0.08); margin-top:14px;">
+        <strong>Message envoyé !</strong>
+        <p class="muted" style="margin:6px 0 0;">Cet exemple confirme simplement la soumission.</p>
+    </div>
+    {% endif %}
+
+    <form method="post" style="margin-top:16px;">
+        {% csrf_token %}
+        <label>
+            <span class="muted">Nom</span>
+            <input type="text" name="name" placeholder="Votre nom" required>
+        </label>
+        <label>
+            <span class="muted">Email</span>
+            <input type="email" name="email" placeholder="vous@exemple.com" required>
+        </label>
+        <label>
+            <span class="muted">Message</span>
+            <textarea name="message" rows="4" placeholder="Décrivez votre besoin" required></textarea>
+        </label>
+        <button class="btn" type="submit">Envoyer</button>
+    </form>
+</section>
+{% endblock %}
+

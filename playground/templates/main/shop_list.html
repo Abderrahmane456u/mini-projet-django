@@ -1,0 +1,30 @@
+{% extends "main/base.html" %}
+{% block title %}Boutique · Meillur{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="pill">Catalogue</p>
+        <h1>Boutique Meillur</h1>
+        <p class="muted">Produits démo prêts à être remplacés par vos articles. {% if not from_db %}Données fictives (aucune migration requise){% endif %}</p>
+    </div>
+</section>
+
+<section style="margin-top:24px;" class="grid grid-3">
+    {% for product in products %}
+    <div class="card">
+        {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:12px;">{% endif %}
+        {% if product.badge %}<div class="pill">{{ product.badge }}</div>{% endif %}
+        <h3>{{ product.name }}</h3>
+        <p class="muted">{{ product.description }}</p>
+        <p style="font-weight:700; font-size:18px; margin:10px 0;">{{ product.price }} €</p>
+        <div class="cta-row">
+            <a class="btn secondary" href="/playground/shop/{{ product.slug }}/">Voir</a>
+            <a class="btn" href="/playground/cart/add/{{ product.slug }}/">Ajouter</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Pas de produit pour l’instant.</p>
+    {% endfor %}
+</section>
+{% endblock %}
+

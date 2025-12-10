@@ -1,0 +1,15 @@
+{% extends "main/base.html" %}
+{% block title %}{{ product.name }} · Boutique{% endblock %}
+{% block content %}
+<section class="card">
+    {% if product.badge %}<div class="pill">{{ product.badge }}</div>{% endif %}
+    <h1>{{ product.name }}</h1>
+    <p class="muted">{{ product.description }}</p>
+    <p style="font-weight:700; font-size:20px; margin:12px 0;">{{ product.price }} €</p>
+    <div class="cta-row">
+        <a class="btn" href="/playground/cart/add/{{ product.slug }}/">Ajouter au panier</a>
+        <a class="btn secondary" href="/playground/shop/">Retour boutique</a>
+    </div>
+</section>
+{% endblock %}
+

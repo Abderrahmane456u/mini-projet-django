@@ -1,0 +1,51 @@
+{% extends "main/base.html" %}
+{% block title %}Accueil · Meillur{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="pill">Mini projet prêt à l'emploi</p>
+        <h1>{{ headline }}</h1>
+        <p>{{ subheadline }}</p>
+        <div class="cta-row">
+            <a class="btn" href="/playground/contact/">Discuter de votre idée</a>
+            <a class="btn secondary" href="/playground/about/">Voir la démarche</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Fonctionnalités clés</h3>
+        <ul class="muted">
+            {% for item in features %}
+            <li style="margin-bottom:6px;">{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section style="margin-top:28px;">
+    <h2>Offres mises en avant</h2>
+    <div class="grid grid-3" style="margin-top:12px;">
+        {% for product in products %}
+        <div class="card">
+            <div class="pill">{{ product.tag }}</div>
+            <h3>{{ product.name }}</h3>
+            <p class="muted">{{ product.desc }}</p>
+            <p style="font-weight:700; font-size:18px; margin:12px 0;">{{ product.price }}</p>
+            <a class="btn secondary" href="/playground/contact/">Je suis intéressé</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section style="margin-top:28px;">
+    <h2>Ils en parlent</h2>
+    <div class="grid grid-3" style="margin-top:12px;">
+        {% for item in testimonials %}
+        <div class="card">
+            <p style="font-style:italic; margin:0 0 10px;">“{{ item.quote }}”</p>
+            <p class="muted">— {{ item.author }}, {{ item.role }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,30 @@
+{% extends "main/base.html" %}
+{% block title %}À propos · Meillur{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="pill">Histoire</div>
+    <h1>{{ story.title }}</h1>
+    <p class="muted">{{ story.body }}</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        {% for value in story.values %}
+        <span class="pill" style="background:rgba(255,255,255,0.06); color:var(--text);">{{ value }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section style="margin-top:24px;" class="grid grid-3">
+    <div class="card">
+        <h3>Design clair</h3>
+        <p class="muted">Une seule page avec des sections lisibles pour présenter votre offre.</p>
+    </div>
+    <div class="card">
+        <h3>Éditable</h3>
+        <p class="muted">Modifiez les listes (features, offres, témoignages) depuis la view.</p>
+    </div>
+    <div class="card">
+        <h3>Évolutif</h3>
+        <p class="muted">Ajoutez un modèle Django, un formulaire ou une API sans repartir de zéro.</p>
+    </div>
+</section>
+{% endblock %}
+

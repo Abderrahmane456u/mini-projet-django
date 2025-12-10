@@ -1,0 +1,29 @@
+{% extends "main/base.html" %}
+{% block title %}Panier · Meillur{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="pill">Panier</div>
+    <h1>Votre sélection</h1>
+    {% if items %}
+    <div class="grid">
+        {% for item in items %}
+        <div class="card" style="border:1px solid rgba(255,255,255,0.05);">
+            <h3>{{ item.name }}</h3>
+            <p class="muted">Quantité: {{ item.qty }}</p>
+            <p class="muted">Prix: {{ item.price }} €</p>
+            <p style="font-weight:700;">Sous-total: {{ item.subtotal }} €</p>
+        </div>
+        {% endfor %}
+    </div>
+    <p style="font-size:18px; font-weight:700; margin-top:12px;">Total: {{ total }} €</p>
+    <div class="cta-row">
+        <a class="btn secondary" href="/playground/shop/">Continuer les achats</a>
+        <a class="btn" href="/playground/cart/clear/">Vider le panier</a>
+    </div>
+    {% else %}
+    <p class="muted">Votre panier est vide.</p>
+    <a class="btn secondary" href="/playground/shop/">Aller à la boutique</a>
+    {% endif %}
+</section>
+{% endblock %}
+
